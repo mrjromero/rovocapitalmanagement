@@ -98,7 +98,7 @@ for (const filename of ['FlowSimV4.html', 'flow-stages.html', 'flow-stages-backu
       for (const [key, value] of Object.entries(expected)) assert(csv.includes('"'+F.labels[key]+'","'+value+'"'), 'Export baseline '+key);
       $('pdf').click();
       assert.equal(prints, 1);
-      assert.equal($('printReport').querySelectorAll('.print-section tbody tr').length, 360);
+      assert.equal($('printReport').querySelectorAll('.print-section tbody tr').length, principalFirst ? 480 : 360);
       assert.match($('printReport').textContent, filename!=='flow-stages-backup-2026-11-11.html' ? endingEquity : /[0-9]/);
       // Leave edited state before closing, so the next load cannot inherit it.
       set('pay', 1234);
